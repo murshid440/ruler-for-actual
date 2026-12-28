@@ -29,7 +29,7 @@ for (const engine of engines) test(`mobile browsing and gateway contract (${engi
   const browser = await ({ chromium, webkit })[engine].launch(engine === 'chromium' && process.env.CHROMIUM_PATH
     ? { executablePath: process.env.CHROMIUM_PATH } : {});
   t.after(() => browser.close());
-  const context = await browser.newContext({ ...devices['iPhone 13'], viewport: { width: 360, height: 780 }, colorScheme: 'dark' });
+  const context = await browser.newContext({ ...devices['iPhone 13'], viewport: { width: 360, height: 780 }, colorScheme: 'dark', reducedMotion: 'reduce' });
   const page = await context.newPage();
   page.setDefaultTimeout(7500);
   const errors = [];
