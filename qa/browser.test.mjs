@@ -125,8 +125,10 @@ for (const engine of engines) test(`mobile browsing and gateway contract (${engi
   await nav.getByText(/activity/i).click();
   await nav.getByText(/budget/i).click();
   await nav.getByText(/trend|report/i).click();
-  const fit = await page.evaluate(() => ({ doc: document.documentElement.scrollWidth, viewport: innerWidth }));
-  assert.ok(fit.doc <= fit.viewport, 'all content fits a 360px viewport');
+  const fit = await page.evaluate(() => ({ doc: document.documentElement.scrollWidth, viewport: innerWidth,
+    wide: [...document.querySelectorAll('body *')].filter(e => e.getBoundingClientRect().right > innerWidth + 0.5)
+      .slice(0, 8).map(e => `${e.tagName}.${e.getAttribute('class') ?? ''} ${Math.round(e.getBoundingClientRect().right)}`) }));
+  assert.ok(fit.doc <= fit.viewport, `all content fits a 360px viewport: ${fit.doc}px, ${fit.wide.join(', ')}`);
   const sensitive = await page.request.get(`${origin}/api/overview`);
   assert.match(sensitive.headers()['cache-control'] ?? '', /no-store/);
   if (process.env.QA_SCREENSHOT_DIR) {
