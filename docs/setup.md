@@ -63,6 +63,32 @@ Compose supplies these values automatically. Keep them out of the private files.
 
 Stop any [Compose demo](../deploy/README.md#persistent-demo) first. Terminate HTTPS with a trusted certificate. Require the owner’s login for every route. Strip all incoming `X-Ruler-User` headers and set one from the authenticated identity. Preserve the original Host (including any non-default port), Origin and cookies in both directions where applicable. Disable proxy caching. Forward to host loopback port 3000. Keep the gateway private and leave ledger port 3001 unpublished.
 
+Use [deploy/Caddyfile](../deploy/Caddyfile) with Caddy on the host. Replace `budget.example.com` with the host from `PUBLIC_ORIGIN`, including any non-default port. Replace `owner` with the login, which cannot contain a colon here. In `private/actual/gateway.env`, `RULER_OWNER` must match that login exactly, including case. The gateway checks it against `X-Ruler-User` before serving the app.
+
+Run `caddy hash-password` and enter the password at the prompt. Paste the complete output hash in place of `REPLACE_WITH_PASSWORD_HASH`. Keep the edited copy private.
+
+```caddyfile
+https://budget.example.com {
+  route {
+    header >Cache-Control "no-store"
+    basic_auth {
+      owner REPLACE_WITH_PASSWORD_HASH
+    }
+    request_header -X-Ruler-User
+    reverse_proxy 127.0.0.1:3000 {
+      header_up X-Ruler-User {http.auth.user.id}
+      header_up -Authorization
+    }
+  }
+}
+```
+
+Caddy forwards Host, Origin and cookies by default for this HTTP upstream. The route removes the client’s identity header before setting it from the verified login, and keeps the password from reaching the gateway. Caddy does not cache these responses and the deferred header sets `Cache-Control: no-store` even when the gateway supplies its own cache policy.
+
+For a local check with sample data only, use an isolated copy of the example with `https://127.0.0.1:8443`, `bind 127.0.0.1` inside the site block and a sample login and hash. Never expose the demo port. Start Caddy and run `RULER_DEMO_PORT=3002 node local-demo.mjs` after the demo builds above. Set `PROXY_BASE_URL=https://127.0.0.1:8443`, `PROXY_USER` and `PROXY_PASSWORD` in the environment. If needed, point `NODE_EXTRA_CA_CERTS` at Caddy’s local root certificate.
+
+Run `node qa/proxy-check.mjs --demo`. During the check a loopback listener on port 3000 verifies the Host and identity Caddy sent, then requests the sample page on port 3002. This matters because the demo gateway expects its own loopback Host and skips the identity check. Stop the test services afterwards. For a gateway that enforces `RULER_OWNER` itself, omit `--demo` and use its proxy origin and login.
+
 ### Start and enrol
 
 ```sh

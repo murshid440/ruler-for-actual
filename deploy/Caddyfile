@@ -1,0 +1,13 @@
+https://budget.example.com {
+  route {
+    header >Cache-Control "no-store"
+    basic_auth {
+      owner REPLACE_WITH_PASSWORD_HASH
+    }
+    request_header -X-Ruler-User
+    reverse_proxy 127.0.0.1:3000 {
+      header_up X-Ruler-User {http.auth.user.id}
+      header_up -Authorization
+    }
+  }
+}
