@@ -1,4 +1,5 @@
 <script lang="ts">
+  import DemoNote from './DemoNote.svelte';
   import { onMount } from 'svelte';
   import type { Boot, Draft, Proposal, Row } from './types';
   import { ApiError, errorText, post } from './api';
@@ -10,9 +11,9 @@
   export let resumeId: string;
   export let close: () => void;
   export let done: (text: string, row?: Row) => void;
-  const standalone = import.meta.env.MODE === 'demo';
   let { categories, accounts, merchants } = b;
   let dialog: HTMLDialogElement;
+  let closeButton: HTMLButtonElement;
   let kind = seed.kind ?? 'expense';
   let raw = seed.amount ? (seed.amount / 100).toFixed(2) : '';
   let accountId = seed.accountId ?? accounts.find((a) => !a.gift)?.id ?? accounts[0]?.id ?? '';
@@ -181,6 +182,7 @@
     }
   }
   onMount(() => {
+    if (import.meta.env.MODE === 'demo') closeButton.autofocus = true;
     dialog.showModal();
     if (!categoryId && merchant) pickAccount(accountId);
     if (resumeId) void run('resume');
@@ -211,6 +213,7 @@
     if (!busy) close();
   }}
 >
+  {#if import.meta.env.MODE === 'demo'}<DemoNote />{/if}
   <header class="dialoghead">
     {#if proposal && !uncertain}<button
         class="iconbutton"
@@ -225,9 +228,8 @@
       </button>{/if}
     <h2 class="grow" tabindex="-1" bind:this={previewNode}>
       {proposal ? 'Review entry' : resumeId ? 'Saved draft' : 'Add entry'}
-      {#if standalone}<span class="sample">Sample data</span>{/if}
     </h2>
-    <button class="iconbutton" disabled={busy} aria-label="Close" on:click={close}>
+    <button bind:this={closeButton} class="iconbutton" disabled={busy} aria-label="Close" on:click={close}>
       <Icon name="close" />
     </button>
   </header>

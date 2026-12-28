@@ -5,6 +5,8 @@
 
 Ruler is a mobile web app for one person and one GBP budget. It is not affiliated with Actual Budget.
 
+[Try the demo](https://murshid440.github.io/ruler-for-actual/)
+
 ## Features
 
 - See what you can spend today after bills and pending entries.

@@ -19,7 +19,7 @@ const screens = {
   Add: 'dialog[open] .keypad',
 };
 const failures = [];
-const browser = await chromium.launch();
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
 async function check(theme, colorScheme) {
   const context = await browser.newContext({
     viewport: { width: 390, height: 844 }, colorScheme, reducedMotion: 'reduce',

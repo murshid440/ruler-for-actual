@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "test": "node --test browser.test.mjs",
+    "test:demo": "node --test demo.test.mjs",
     "test:actual": "node --test actual.test.mjs",
     "test:passkey": "node --test passkey.test.mjs",
     "check": "for file in *.mjs ../docs/img/capture.mjs; do node --check \"$file\" || exit 1; done"

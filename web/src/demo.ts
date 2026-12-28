@@ -209,7 +209,7 @@ export async function post(name: string, body: Draft & { id: string; month: stri
     resumed = ref ?? '';
     proposed = resumed && !body.kind ? drafts.get(resumed) : body;
     return { proposalId: 'sample', draft: proposed, duplicate: false,
-      preview: money(proposed!.amount, true) + ' · Sample data only. Reload to reset.' };
+      preview: money(proposed!.amount, true) + ' · Reload to reset.' };
   }
   if (name === 'commit' && proposed) {
     const row = makeRow(proposed);

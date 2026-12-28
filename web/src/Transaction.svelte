@@ -1,4 +1,5 @@
 <script lang="ts">
+  import DemoNote from './DemoNote.svelte';
   import { onMount } from 'svelte';
   import { post, errorText, ApiError } from './api';
   import { money, fmtDate } from './format';
@@ -10,6 +11,7 @@
   export let done: (text: string, row?: Row) => void;
   export let startUndo = false;
   let dialog: HTMLDialogElement;
+  let closeButton: HTMLButtonElement;
   let note = row.note ?? '',
     categoryId = row.categoryId ?? '';
   let busy = false,
@@ -55,6 +57,7 @@
     }
   }
   onMount(() => {
+    if (import.meta.env.MODE === 'demo') closeButton.autofocus = true;
     dialog.showModal();
     return () => dialog?.close();
   });
@@ -68,6 +71,7 @@
     if (!busy) close();
   }}
 >
+  {#if import.meta.env.MODE === 'demo'}<DemoNote />{/if}
   <div class="dialoghead">
     {#if mode !== 'detail'}<button
         class="iconbutton"
@@ -93,7 +97,7 @@
               ? 'Review entry'
               : 'Entry details'}
     </h2>
-    <button class="iconbutton" aria-label="Close" on:click={close} disabled={busy}>
+    <button bind:this={closeButton} class="iconbutton" aria-label="Close" on:click={close} disabled={busy}>
       <Icon name="close" />
     </button>
   </div>

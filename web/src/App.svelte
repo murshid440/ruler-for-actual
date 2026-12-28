@@ -1,4 +1,5 @@
 <script lang="ts">
+  import DemoNote from './DemoNote.svelte';
   import { onMount, tick } from 'svelte';
   import { authStatus, authenticate, logout, get, errorText } from './api';
   import { fmtDate, monthName } from './format';
@@ -59,6 +60,7 @@
     drafts: 'Drafts',
   };
   import { applyTheme, paletteFor, themes, type Palette } from './themes';
+  let potSheetOpen = false;
   const standalone = import.meta.env.MODE === 'demo';
   let palette = paletteFor(document.documentElement.dataset.palette);
   function setPalette(value: Palette) {
@@ -310,6 +312,7 @@
 <svelte:window on:popstate={popped} />
 <svelte:head><title>{labels[route]} · Ruler</title></svelte:head>
 {#if status?.authenticated && b && o}
+  {#if standalone && !seed && !row && !potSheetOpen}<DemoNote />{/if}
   <main class:dashboard={route === 'home'}>
     {#if route !== 'pots'}<header class="top">
       {#if route !== 'home' && (!tabs.some((t) => t === route) || trail.length)}
@@ -319,7 +322,7 @@
         <div class="eyebrow">
           {route === 'home'
             ? fmtDate(b.today, { weekday: 'long', day: 'numeric', month: 'short' })
-            : 'Ruler'}{#if b.demo}<span class="sample">Sample data</span>{/if}
+            : 'Ruler'}{#if b.demo && !standalone}<span class="sample">Sample data</span>{/if}
         </div>
         <h1 tabindex="-1" bind:this={title}>
           {route === 'home'
@@ -360,14 +363,22 @@
     {#key route + '|' + JSON.stringify(filters)}
     <div class="page" class:back={navBack}>
       {#if route === 'home'}
-        {#if standalone}{@render picker()}{/if}
+        {#if standalone}
+          <div class="seg" role="group" aria-label="Home layout">
+            <button aria-pressed={view === 'ruler' && $below === 'bars'} on:click={() => { change('ruler'); $below = 'bars'; }}>Ruler</button>
+            <button aria-pressed={view === 'ruler' && $below === 'bands'} on:click={() => { change('ruler'); $below = 'bands'; }}>Bands</button>
+            <button aria-pressed={view === 'rings'} on:click={() => change('rings')}>Rings</button>
+            <button aria-pressed={view === 'pocket'} on:click={() => change('pocket')}>Pocket</button>
+          </div>
+          {@render picker()}
+        {/if}
         <Home {o} {go} {entry} {pocket} ruler={view === 'ruler'} today={b.today} {revision} draftCount={drafts.length + local} hidden={b.notLive ?? []} />
       {:else if route === 'activity'}
         <Activity {b} {filters} {open} {revision} />
       {:else if route === 'trends'}
         <Trends {go} today={b.today} {revision} />
       {:else if route === 'pots'}
-        <Pots today={b.today} leave={back} />
+        <Pots bind:potSheetOpen today={b.today} leave={back} />
       {:else if route === 'networth'}
         <NetWorth {o} {go} />
       {:else if route === 'settings'}
@@ -401,12 +412,14 @@
         </section>
         <section class="card pad">
           <h2>Ruler</h2>
-          <p>
-            {b.demo
-              ? 'Demo · Sample data only. This is not your Actual budget.'
-              : 'Private · Connected to your Actual budget.'}
-          </p>
-          {#if !standalone}<p>Open in Safari and choose Share → Add to Home Screen.</p>{/if}
+          {#if !standalone}
+            <p>
+              {b.demo
+                ? 'Demo · Sample data only. This is not your Actual budget.'
+                : 'Private · Connected to your Actual budget.'}
+            </p>
+            <p>Open in Safari and choose Share → Add to Home Screen.</p>
+          {/if}
           <button class="secondary" on:click={() => go('drafts')}>
             Saved drafts ({drafts.length + local})
           </button>

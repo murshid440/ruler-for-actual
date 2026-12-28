@@ -31,12 +31,13 @@ if (!js || !css || output.length !== 2 || js.imports.length || js.dynamicImports
   throw new Error('Expected only standalone JavaScript and CSS with embedded fonts and sample API');
 }
 const icon = (await readFile('public/icon.svg')).toString('base64');
+const demoCss = await readFile('src/demo.css', 'utf8');
 const html = (await readFile('index.html', 'utf8'))
   .replace(/    <link .*\n/g, '')
   .replace('<title>Ruler</title>', () => `<title>Ruler · Sample data</title>
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
     <link rel="icon" href="data:image/svg+xml;base64,${icon}">
-    <style>${css.source}</style>`)
+    <style>${css.source}${demoCss}</style>`)
   .replace('<script type="module" src="/src/main.ts"></script>', () =>
     `<script type="module">${js.code.replace(/<\/script/gi, '<\\/script')}</script>`);
 await mkdir('demo-dist', { recursive: true });

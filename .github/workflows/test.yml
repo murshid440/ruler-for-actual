@@ -41,5 +41,6 @@ jobs:
       - name: Test the offline sample and all palettes
         run: |
           npm --prefix web run build:demo
+          npm --prefix qa run test:demo
           node web/scripts/check-themes.mjs web/test-results/themes
           node docs/img/capture.mjs

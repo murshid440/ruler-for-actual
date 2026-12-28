@@ -3,12 +3,15 @@
   import { get, post, ApiError, errorText } from './api';
   import { money, fmtDate } from './format';
   import { journeyStatus, potChart, schedule, whatIf, tipFacts, overClaimed, createProposal, moneyProposal, relocateProposal, sampleTransfers, demoView, splitPots, homeText, type Pot, type Action, type Proposal, type Pending, type View, type Suggestion } from './pots';
+  import DemoNote from './DemoNote.svelte';
   import Icon from './Icon.svelte';
+  export let potSheetOpen = false;
   export let today: string;
   export let leave: () => void;
   // Live pots come from the gateway. If the gateway has no pots route (404) the screen
   // shows clearly labelled sample pots, where changes are only previewed and never saved.
   let view: View = { ...demoView(today), pots: [], places: [], suggestions: [], total_saved: 0 };
+  const standalone = import.meta.env.MODE === 'demo';
   let live = false,
     loading = true,
     loadError = '',
@@ -20,7 +23,7 @@
     loadError = '';
     try {
       view = await get<View>('pots');
-      live = import.meta.env.MODE !== 'demo';
+      live = !standalone;
     } catch (e) {
       if (e instanceof ApiError && e.status === 404) {
         live = false;
@@ -37,11 +40,13 @@
     tipAt = 0,
     gap = '';
   const store = (key: string, value: string[]) => {
+    if (standalone) return;
     try {
       localStorage.setItem(key, JSON.stringify(value));
     } catch {}
   };
   const stored = (key: string) => {
+    if (standalone) return [];
     try {
       const raw = JSON.parse(localStorage.getItem(key) ?? '[]');
       return Array.isArray(raw) ? raw.filter((x): x is string => typeof x === 'string') : [];
@@ -119,6 +124,12 @@
     draft = { name: '', target: '', deadline: '', monthly: '' },
     showAll = false,
     wiMonthly = -1;
+  function focusSheet(button: HTMLButtonElement) {
+    if (!standalone) return;
+    potSheetOpen = true;
+    button.focus({ preventScroll: true });
+    return { destroy() { potSheetOpen = false; } };
+  }
   function pushEntry(kind: string) {
     history.pushState({ pots: kind }, '');
     document.documentElement.dataset.pot = '1';
@@ -288,13 +299,14 @@
 
 {#if sheet}
   <div class="pi-sheet" role="dialog" aria-modal="true" aria-label={sheet.mode === 'new' ? 'New pot' : verbs[sheet.mode] + ' money'}>
+    {#if standalone}<DemoNote />{/if}
     <div class="pi-top">
       {#if sheet.mode === 'new'}<h2>New pot</h2>{:else}
         <div class="seg pi-seg" role="group" aria-label="What to do">
           {#each ['add', 'take', 'move', 'where'] as m}<button aria-pressed={sheet.mode === m} on:click={() => { if (sheet) { sheet.mode = m as Mode; amount = ''; error = ''; to = m === 'where' ? (placeNames.find((n) => n !== place) ?? '') : ''; } }}>{verbs[m]}</button>{/each}
         </div>
       {/if}
-      <button class="pi-icon" aria-label="Close" on:click={closeSheet}><Icon name="close" size={18} /></button>
+      <button use:focusSheet class="pi-icon" aria-label="Close" on:click={closeSheet}><Icon name="close" size={18} /></button>
     </div>
     {#if sheet.mode === 'new'}
       <div class="pi-form">
@@ -363,7 +375,7 @@
       <button class="pi-icon" aria-label="Back to all pots" on:click={closePot}><Icon name="back" size={18} /></button>
       <h1>{dj.name}</h1>
     </div>
-    {#if !live}<p class="pi-sample" role="note">Sample pot. Nothing here is your real money and nothing is saved.</p>{/if}
+    {#if !live && !standalone}<p class="pi-sample" role="note">Sample pot. Nothing here is your real money and nothing is saved.</p>{/if}
     <p class="pi-big">{money(dj.saved)}</p>
     {#if dj.target}<p class="pi-of">of {money(dj.target)}{dj.deadline ? ' by ' + fmtDate(dj.deadline, { day: 'numeric', month: 'long', year: 'numeric' }) : ''}</p>{/if}
     {#if dj.target}
@@ -431,11 +443,11 @@
   {:else if loadError}
     <section class="pi-error" role="alert"><h2>Pots would not load</h2><p>{loadError}</p><button class="pi-dark" on:click={load}>Try again</button></section>
   {:else}
-    {#if !live}<p class="pi-sample" role="note">Sample pots. Nothing here is your real money and nothing is saved.</p>{/if}
+    {#if !live && !standalone}<p class="pi-sample" role="note">Sample pots. Nothing here is your real money and nothing is saved.</p>{/if}
     {#if committed}<p class="pi-saved" role="status">Saved: {committed.text} <button class="pi-link" disabled={busy} on:click={undo}>Undo</button></p>{/if}
     {#if tab === 'pots'}
       <div class="pi-total">
-        <div><p class="pi-big">{money(view.total_saved)}</p><p class="pi-sub">saved in {view.pots.length} {view.pots.length === 1 ? 'pot' : 'pots'}{#if !live} · sample{/if}</p></div>
+        <div><p class="pi-big">{money(view.total_saved)}</p><p class="pi-sub">saved in {view.pots.length} {view.pots.length === 1 ? 'pot' : 'pots'}{#if !live && !standalone} · sample{/if}</p></div>
         {#if monthly.length > 1}<div class="pi-mini" role="img" aria-label="Added each month"><span>{#each monthly as m, i}<i style:height={Math.max(4, (Math.max(0, m[1]) / Math.max(1, ...monthly.map((x) => x[1]))) * 56) + 'px'} class:now={i === monthly.length - 1}></i>{/each}</span>{#if addedThisMonth > 0}<small><b>{money(addedThisMonth)}</b> added in {fmtDate(today, { month: 'long' })}</small>{/if}</div>{/if}
       </div>
       {#if topTip}{@render tipCard(topTip, true)}{/if}

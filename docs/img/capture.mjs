@@ -4,7 +4,7 @@ import { themes } from '../../web/src/themes.ts';
 
 const { chromium } = createRequire(new URL('../../qa/package.json', import.meta.url))('playwright-core');
 const demo = new URL('../../web/demo-dist/ruler-demo.html', import.meta.url);
-const browser = await chromium.launch();
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
 
 // Opens the offline sample with a chosen home layout and saves one picture per call.
 async function open({ view = 'ruler', below = 'bars' } = {}) {
