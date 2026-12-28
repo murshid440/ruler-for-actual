@@ -39,7 +39,7 @@ Teal and Classic follow your device’s colour scheme.
 
 ### Budgets, pots and entry
 
-| Budget lines | Savings pots | Add entry |
+| Budget lines | Savings pots (sample only) | Add entry |
 | --- | --- | --- |
 | ![Budget lines](docs/img/screen-budgets.png) | ![Savings pots](docs/img/screen-pots.png) | ![Add entry](docs/img/screen-add.png) |
 
