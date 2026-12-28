@@ -1,0 +1,29 @@
+{
+  "name": "ruler-web",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "build": "vite build && node scripts/precache.js",
+    "build:demo": "node scripts/build-demo.mjs",
+    "check": "svelte-check --tsconfig ./tsconfig.json",
+    "test": "node --experimental-strip-types --test test/*.test.ts",
+    "dev": "vite --host 127.0.0.1"
+  },
+  "dependencies": {
+    "@simplewebauthn/browser": "14.2.0",
+    "svelte": "5.61.1",
+    "@fontsource-variable/manrope": "5.3.2"
+  },
+  "devDependencies": {
+    "vite": "8.4.4",
+    "@sveltejs/vite-plugin-svelte": "7.3.3",
+    "svelte-check": "4.8.1",
+    "typescript": "5.9.3",
+    "@types/node": "22.20.8"
+  }
+}

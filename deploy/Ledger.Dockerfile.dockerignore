@@ -1,0 +1,5 @@
+**
+!ledger/package.json
+!ledger/package-lock.json
+!ledger/tsconfig.json
+!ledger/src/**

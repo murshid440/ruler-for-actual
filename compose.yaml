@@ -1,0 +1,76 @@
+# Run node deploy/configure.mjs with demo or actual first. RULER_PROFILE
+# chooses distinct credentials, settings and named volumes, never shared.
+name: ruler-${RULER_PROFILE:-demo}
+
+x-hardened: &hardened
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ['no-new-privileges:true']
+  init: true
+  restart: unless-stopped
+  tmpfs: ['/tmp:size=32m,noexec,nosuid,nodev,mode=1777']
+  pids_limit: 128
+  stop_grace_period: 60s
+  logging:
+    driver: local
+    options: { max-size: "5m", max-file: "3" }
+
+services:
+  ledger:
+    <<: *hardened
+    build:
+      context: .
+      dockerfile: deploy/Ledger.Dockerfile
+    env_file:
+      - path: ./private/${RULER_PROFILE:-demo}/ledger.env
+        format: raw
+    environment:
+      HOST: 0.0.0.0
+      PORT: "3001"
+      DATA_DIR: /var/lib/ruler-ledger
+      RULER_CONFIG: /etc/ruler/ledger.json
+      LEDGER_MODE: ${RULER_PROFILE:-demo}
+    volumes:
+      - ledger-state:/var/lib/ruler-ledger
+      - ./private/${RULER_PROFILE:-demo}/config:/etc/ruler:ro
+    networks: [money]
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:3001/healthz').then(r=>r.json()).then(v=>process.exit(v.ok && v.demo===(process.env.LEDGER_MODE==='demo') ? 0:1)).catch(()=>process.exit(1))"]
+      interval: 20s
+      start_period: 90s
+      timeout: 5s
+      retries: 4
+
+  gateway:
+    <<: *hardened
+    depends_on:
+      ledger:
+        condition: service_healthy
+    build:
+      context: .
+      dockerfile: deploy/Gateway.Dockerfile
+    env_file:
+      - path: ./private/${RULER_PROFILE:-demo}/gateway.env
+        format: raw
+    environment:
+      IN_PRIVATE_CONTAINER: "1"
+      HOST: 0.0.0.0
+      PORT: "3000"
+      WEB_MODE: ${RULER_PROFILE:-demo}
+      DATA_DIR: /var/lib/ruler-web
+      LEDGER_URL: http://ledger:3001
+    ports: ["127.0.0.1:3000:3000"]
+    volumes: [web-state:/var/lib/ruler-web]
+    networks: [money]
+    healthcheck:
+      test: ["CMD","node","-e","const s=require('node:net').connect(3000,'127.0.0.1',()=>s.end()); s.on('error',()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  web-state:
+  ledger-state:
+networks:
+  money:
+    driver: bridge

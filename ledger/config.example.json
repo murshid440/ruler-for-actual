@@ -1,0 +1,8 @@
+{
+  "fixedGroups": ["Bills", "Bills & tax", "Fixed expenses", "Fixed costs", "Subscriptions"],
+  "fixedCategories": ["Rent", "Council tax", "Utilities", "Self Assessment", "Tax", "Gym", "Charity", "Subscriptions", "Insurance", "Broadband", "Mobile"],
+  "giftAccounts": ["Fern gift card", "Swift gift card", "Dashmeal gift card"],
+  "cashAccounts": ["Cash"],
+  "subscriptions": ["Streambox", "Audio club", "Gym"],
+  "savingsGoalPercent": 20
+}

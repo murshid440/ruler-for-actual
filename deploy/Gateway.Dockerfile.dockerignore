@@ -1,0 +1,13 @@
+**
+!gateway/package.json
+!gateway/package-lock.json
+!gateway/src/**
+!web/package.json
+!web/package-lock.json
+!web/tsconfig.json
+!web/vite.config.js
+!web/index.html
+!web/src/**
+!web/scripts/**
+!web/public/**
+!web/Manrope-LICENSE.txt

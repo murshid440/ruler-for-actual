@@ -1,0 +1,12 @@
+.git
+**/.git
+**/.env*
+**/node_modules
+**/dist
+**/data
+**/secrets/**
+**/*.sqlite*
+**/*.db*
+private/
+qa/
+docs/

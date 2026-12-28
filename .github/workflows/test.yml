@@ -1,0 +1,45 @@
+name: CI
+"on": [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check documentation and lockfiles
+        run: |
+          python3 qa/check-links.py
+          python3 qa/notices.py
+      - name: Install locked packages
+        run: |
+          for part in web gateway ledger qa; do
+            npm --prefix "$part" ci
+          done
+      - name: Check notices and install test browsers
+        run: |
+          node qa/check-notices.mjs
+          npm --prefix qa exec -- playwright-core install --with-deps chromium webkit
+      - name: Check, build and test each part
+        run: |
+          for part in web gateway ledger qa; do
+            npm --prefix "$part" run check
+            npm --prefix "$part" run build --if-present
+            npm --prefix "$part" test
+          done
+      - name: Test sign-in and disposable Actual sync
+        run: |
+          npm --prefix qa run test:passkey
+          npm --prefix qa run test:actual
+      - name: Test the offline sample and all palettes
+        run: |
+          npm --prefix web run build:demo
+          node web/scripts/check-themes.mjs web/test-results/themes
+          node docs/img/capture.mjs

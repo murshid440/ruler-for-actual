@@ -1,0 +1,5 @@
+{
+  "name":"Ruler, an interface for Actual Budget","short_name":"Ruler","lang":"en-GB","start_url":"/","scope":"/",
+  "display":"standalone","background_color":"#0f2430","theme_color":"#0f2430",
+  "icons":[{"src":"/icon-192.png","type":"image/png","sizes":"192x192"},{"src":"/icon-512.png","type":"image/png","sizes":"512x512","purpose":"any maskable"}]
+}

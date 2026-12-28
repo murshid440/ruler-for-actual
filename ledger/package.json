@@ -1,0 +1,31 @@
+{
+  "name": "ruler-ledger",
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "Local Ruler ledger service for Actual Budget",
+  "main": "dist/index.js",
+  "scripts": {
+    "test": "node --import tsx --test test/*.test.ts",
+    "start": "node dist/index.js",
+    "build": "tsc",
+    "check": "tsc --noEmit"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "dependencies": {
+    "@actual-app/api": "26.12.0",
+    "@sinclair/typebox": "0.34.52",
+    "better-sqlite3": "13.2.0",
+    "csv-parse": "7.0.3",
+    "fastify": "5.12.10"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "9.6.0",
+    "@types/node": "22.20.8",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3"
+  },
+  "private": true
+}

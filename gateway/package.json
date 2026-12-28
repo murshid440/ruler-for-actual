@@ -1,0 +1,24 @@
+{
+  "name": "ruler-gateway",
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "Private single-owner identity proxy + passkey gateway for Ruler.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "enrol": "node src/manage.mjs enrol",
+    "revoke": "node src/manage.mjs revoke",
+    "test": "node --test",
+    "check": "for file in src/*.mjs test/*.mjs; do node --check \"$file\" || exit 1; done"
+  },
+  "dependencies": {
+    "@fastify/cookie": "11.1.6",
+    "@fastify/rate-limit": "11.3.0",
+    "@simplewebauthn/server": "14.2.1",
+    "fastify": "5.12.10"
+  }
+}
