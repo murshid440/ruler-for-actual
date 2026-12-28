@@ -1,17 +1,21 @@
-# Ruler, an interface for Actual Budget
+# Ruler for Actual
 
 ![CI](https://github.com/murshid440/ruler-for-actual/actions/workflows/test.yml/badge.svg)
 [![MIT licence](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 
-Ruler is a mobile web app for one person and one GBP budget. It is not affiliated with Actual Budget.
+Ruler for Actual is a mobile web app for one person and one GBP budget. It is not affiliated with Actual Budget.
 
 [Try the demo](https://murshid440.github.io/ruler-for-actual/)
 
-## Features
+## Why choose Ruler for Actual over Actual’s phone view?
 
-- See what you can spend today after bills and pending entries.
-- Compare weeks and months, check subscriptions and search transactions.
+- See today’s share of your everyday budget. With a connected budget, it allows for pending expenses.
+- Switch between bars, coloured bands, rings and a spending breakdown.
 - Save drafts offline and preview entries before booking them in Actual.
+
+You can also search transactions, check subscriptions and compare weeks and months.
+
+**Limits** — GBP only, one user, pinned to Actual 26.12.0. You need an HTTPS proxy that signs you in and sends `X-Ruler-User`.
 
 ## Layouts and themes
 
@@ -101,4 +105,4 @@ Cloudexco offers paid set-up if you would rather not do it yourself.
 
 ## Licence
 
-Ruler is [MIT licensed](LICENSE). Review the [third-party notices](THIRD-PARTY-NOTICES.md) before distributing builds or images.
+Ruler for Actual is [MIT licensed](LICENSE). Review the [third-party notices](THIRD-PARTY-NOTICES.md) before distributing builds or images.
