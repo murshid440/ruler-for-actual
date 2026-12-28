@@ -3,8 +3,6 @@
 ![CI](https://github.com/murshid440/ruler-for-actual/actions/workflows/test.yml/badge.svg)
 [![MIT licence](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 
-Built by Murshid. Want it set up for you? Cloudexco can.
-
 Ruler is a mobile web app for one person and one GBP budget. It is not affiliated with Actual Budget.
 
 ## Features
@@ -13,9 +11,11 @@ Ruler is a mobile web app for one person and one GBP budget. It is not affiliate
 - Compare weeks and months, check subscriptions and search transactions.
 - Save drafts offline and preview entries before booking them in Actual.
 
-## Themes
+## Layouts and themes
 
-Choose a palette in **More → Settings**. Teal and Classic follow your device’s colour scheme.
+Pick any layout with any theme. Choose both in **More → Settings**. There are three home layouts: **Ruler** (the default), **Rings** and **Pocket**.
+
+Teal and Classic follow your device’s colour scheme.
 
 | Teal | Classic | Midnight | Paper | Gold |
 | --- | --- | --- | --- | --- |
@@ -70,6 +70,10 @@ More themes are planned. See [how to add a theme](docs/themes.md).
 [Setup](docs/setup.md) · [Deployment](deploy/README.md) · [Architecture](docs/architecture.md) · [Ledger and recovery](ledger/README.md) · [API](ledger/CONTRACT.md) · [Changelog](CHANGELOG.md)
 
 [Support](SUPPORT.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md)
+
+## Set-up help
+
+Cloudexco offers paid set-up if you would rather not do it yourself.
 
 ## Licence
 
