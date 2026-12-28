@@ -230,7 +230,7 @@
           {#if prevFull}{money(Math.abs(projected - prevFull.total))} {projected >= prevFull.total ? 'more' : 'less'} than {monthLong(prevFull.month)}{#if monthBudget > 0}, and {money(Math.abs(projected - monthBudget))} {projected > monthBudget ? 'over' : 'under'} budget{/if}.{/if}
         </p>
         <div class="mchart" role="list" aria-label="Everyday spending, last six months">
-          {#if monthBudget > 0}<span class="bline" style:bottom={(monthBudget / monthTop) * 100 + '%'} aria-hidden="true"></span>{/if}
+          {#if monthBudget > 0}<span class="bline" style:bottom={`calc(52px + (100% - 52px) * ${monthBudget / monthTop})`} aria-hidden="true"></span>{/if}
           {#each months as m, i}
             {@const before = months[i - 1]}
             <div class="m" role="listitem" class:now={i === months.length - 1}>
@@ -349,7 +349,7 @@
   .wk i.peak { opacity: 1; }
   .wk b { font-size: 11px; color: var(--muted); font-weight: 700; }
   .mchart { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; height: 300px; margin: 18px 0 8px; }
-  .bline { position: absolute; left: 0; right: 0; z-index: 2; height: 2px; margin-bottom: 52px; background: var(--ink); pointer-events: none; }
+  .bline { position: absolute; left: 0; right: 0; z-index: 2; height: 2px; background: var(--ink); pointer-events: none; }
   .m { display: flex; flex-direction: column; align-items: center; gap: 2px; height: 100%; font-size: 12px; }
   .m .well { position: relative; flex: 1; min-height: 0; width: 100%; }
   .m .col { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; min-height: 6px; padding-top: 6px; border-radius: 6px 6px 2px 2px; background: color-mix(in srgb, var(--muted) 55%, var(--tip)); color: var(--on-fill); }

@@ -13,13 +13,35 @@ Ruler is a mobile web app for one person and one GBP budget. It is not affiliate
 
 ## Layouts and themes
 
-Pick any layout with any theme. Choose both in **More → Settings**. There are three home layouts: **Ruler** (the default), **Rings** and **Pocket**.
+Pick any layout with any theme. Choose both in **More → Settings**.
+
+### Home layouts
+
+| Ruler | Ruler with bands | Rings | Pocket |
+| --- | --- | --- | --- |
+| ![Ruler](docs/img/layout-ruler.png) | ![Ruler with bands](docs/img/layout-bands.png) | ![Rings](docs/img/layout-rings.png) | ![Pocket](docs/img/layout-pocket.png) |
+
+### Themes
 
 Teal and Classic follow your device’s colour scheme.
 
 | Teal | Classic | Midnight | Paper | Gold |
 | --- | --- | --- | --- | --- |
 | ![Teal](docs/img/theme-teal.png) | ![Classic](docs/img/theme-classic.png) | ![Midnight](docs/img/theme-midnight.png) | ![Paper](docs/img/theme-paper.png) | ![Gold](docs/img/theme-gold.png) |
+
+## Screens
+
+### Budgets, pots and entry
+
+| Budget lines | Savings pots | Add entry |
+| --- | --- | --- |
+| ![Budget lines](docs/img/screen-budgets.png) | ![Savings pots](docs/img/screen-pots.png) | ![Add entry](docs/img/screen-add.png) |
+
+### Reports
+
+| Where | When | Months | Versus | In and out |
+| --- | --- | --- | --- | --- |
+| ![Where](docs/img/report-where.png) | ![When](docs/img/report-when.png) | ![Months](docs/img/report-months.png) | ![Versus](docs/img/report-versus.png) | ![In and out](docs/img/report-in-out.png) |
 
 ## Quick start
 
