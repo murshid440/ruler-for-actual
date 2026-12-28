@@ -7,6 +7,8 @@ Ruler for Actual is a mobile web app for one person and one GBP budget. It is no
 
 [Try the demo](https://murshid440.github.io/ruler-for-actual/)
 
+![Ruler for Actual shows today’s safe spending amount, books a £7.43 sample entry and switches from Rings to Bands.](docs/img/demo.gif)
+
 ## Why choose Ruler for Actual over Actual’s phone view?
 
 - See today’s share of your everyday budget. With a connected budget, it allows for pending expenses.
