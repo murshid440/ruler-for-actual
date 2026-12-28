@@ -13,7 +13,7 @@
   "devDependencies": {
     "@actual-app/api": "26.12.0",
     "@actual-app/sync-server": "26.12.0",
-    "playwright-core": "1.58.2",
+    "playwright-core": "1.66.1",
     "axe-core": "4.14.1"
   }
 }
