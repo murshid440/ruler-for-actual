@@ -1,11 +1,11 @@
-FROM node:24.24.0-bookworm-slim AS build
+FROM node:26.15.1-bookworm-slim AS build
 WORKDIR /app/web
 COPY web/package*.json ./
 RUN npm ci --ignore-scripts --no-audit --no-fund
 COPY web/ ./
 RUN npm run build
 
-FROM node:24.24.0-bookworm-slim
+FROM node:26.15.1-bookworm-slim
 ENV NODE_ENV=production
 WORKDIR /app/gateway
 COPY gateway/package*.json ./
