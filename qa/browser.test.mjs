@@ -126,9 +126,17 @@ for (const engine of engines) test(`mobile browsing and gateway contract (${engi
   await nav.getByText(/budget/i).click();
   await nav.getByText(/trend|report/i).click();
   await page.waitForTimeout(600); // the page slides in from the side; measure once it has settled
-  const fit = await page.evaluate(() => ({ doc: document.documentElement.scrollWidth, viewport: innerWidth,
-    wide: [...document.querySelectorAll('body *')].filter(e => e.getBoundingClientRect().right > innerWidth + 0.5)
-      .slice(0, 8).map(e => `${e.tagName}.${e.getAttribute('class') ?? ''} ${Math.round(e.getBoundingClientRect().right)}`) }));
+  const fit = await page.evaluate(() => {
+    const name = e => `${e.tagName}.${e.getAttribute('class') ?? ''} "${(e.textContent ?? '').trim().slice(0, 30)}"`;
+    const wide = [];
+    for (const e of document.querySelectorAll('body, body *')) {
+      const right = e.getBoundingClientRect().right;
+      if (right > innerWidth + 0.5) wide.push(`box ${name(e)} ${Math.round(right)}`);
+      if (e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflowX === 'visible' && e.clientWidth)
+        wide.push(`inside ${name(e)} ${e.scrollWidth}>${e.clientWidth}`);
+    }
+    return { doc: document.documentElement.scrollWidth, viewport: innerWidth, wide: wide.slice(-12) };
+  });
   assert.ok(fit.doc <= fit.viewport, `all content fits a 360px viewport: ${fit.doc}px, ${fit.wide.join(', ')}`);
   const sensitive = await page.request.get(`${origin}/api/overview`);
   assert.match(sensitive.headers()['cache-control'] ?? '', /no-store/);
