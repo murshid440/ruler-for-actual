@@ -125,6 +125,7 @@ for (const engine of engines) test(`mobile browsing and gateway contract (${engi
   await nav.getByText(/activity/i).click();
   await nav.getByText(/budget/i).click();
   await nav.getByText(/trend|report/i).click();
+  await page.waitForTimeout(600); // the page slides in from the side; measure once it has settled
   const fit = await page.evaluate(() => ({ doc: document.documentElement.scrollWidth, viewport: innerWidth,
     wide: [...document.querySelectorAll('body *')].filter(e => e.getBoundingClientRect().right > innerWidth + 0.5)
       .slice(0, 8).map(e => `${e.tagName}.${e.getAttribute('class') ?? ''} ${Math.round(e.getBoundingClientRect().right)}`) }));
